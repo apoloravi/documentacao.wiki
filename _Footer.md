@@ -1,1 +1,46 @@
-![](https://lh3.googleusercontent.com/UCSz5D03Q8JSHmvtygesK_YW_5FK0PGy7bgLVRChlU4YQBeqT3RUfjR-xNlUT5m2vHvxpVXrfP61zp8CYAIBWB84oIy7dRAcqdASGiaXp5gR4FjAeKdLq4CIkh_zfP4C5LB05Mewo9nlW_9JJx2YF6fwzOaQSfSP7DhRTC-n7GOxJyRCEs7mPqUbi1IHxO-MUGM9CsVSKGM5ALo1MuY3dS8QDuileuQKGnNEtV6KuvaTiJUNR4nlgqnQGnzWjamiWDa6YdjY2UI-sdbgCXx3d2d-MIJvwI_NqNQPas0vl1_e74U5bGMWW1jXdsmSUxrsqR3rjAF9m2FlBnSWtBXS923M5FVGpogjxwtNwsNOJ2BDhpzzWrVEURajGso6u652Pkf37Nqx9nqaKOB4e9VVzf3DaYT6hwQqUFmP4oX71gSCtOmssdPUpdHBaicMh_gVrBuF7qCzPN0v9RNXN7gImXSWZHmU5k1__UPsuFKekkNU5g-H_YNj4XVH_V_ZJhu1DyQGA2I9-fapP9ZK5uhP5LkBpg9rB2KoB-qHgXYDecl0_xGiqgHRWDAiWqmozGO4dfR8fCf8EbidfWxtbG9cxK7TwBiV69oSpEaKLVVr_cUAXQPSOsYznQqvW2E84zDD9Ylv3ecBsCVYYAvpC_zNyJDTxeKGh9nedlLvSrIfVHX1fUJajG_gkjkIeetBmMBHv3nkI2Hip_TLjTS_SM5JxtlCIg=w230-h120-no?authuser=0)
+---
+title: Linux
+order: 6
+---
+
+# Linux desktop client
+
+## Steps to install
+1. Find the [setup repository](https://pkg.cloudflareclient.com/).
+1. Install the `cloudflare-warp` package depending on your distro:
+    1. **apt-based OS** (e.g., Ubuntu) `sudo apt install cloudflare-warp`
+    2. **yum-based OS** (e.g., CentOS or RHEL) `sudo yum install cloudflare-warp`
+
+## Using WARP
+
+The command line interface is the primary way to use WARP.
+
+### Initial Connection
+To connect for the very first time you must call `register` first:
+1. Register the client `warp-cli register`
+1. Connect `warp-cli connect`
+1. Run `curl https://www.cloudflare.com/cdn-cgi/trace/` and verify that `warp=on`
+
+### Always stay connected
+If you want to always stay connected to WARP you must call `enable-always-on`. This is the cli equivalent to switching the toggle switch to the on position in our GUI apps.
+1. Run `warp-cli enable-always-on`
+
+### Switching modes
+You can use `warp-cli set-mode --help` to get a list of the modes to switch between. For instance:
+
+- DNS Only mode via DoH would be accomplished with `warp-cli set-mode doh`
+- WARP with DoH `warp-cli set-mode warp+doh`
+
+### Using 1.1.1.1 for Families
+The Linux client supports all 1.1.1.1 for Families modes with either WARP on or in pure DNS only mode
+- Families off `warp-cli set-families-mode off`
+- Malware protection `warp-cli set-families-mode malware`
+- Malware + Adult Content `warp-cli set-families-mode full`
+
+### Additional commands
+A complete list of all supported commands can be found by running `warp-cli --help`
+
+## Feedback
+You can find logs required to debug WARP issues by running `sudo warp-diag`. This will place a `warp-debugging-info.zip` file in the path from which you ran the command.
+
+To report bugs or provide feedback to the team use the command `sudo warp-diag feedback`. This will submit a support ticket.
